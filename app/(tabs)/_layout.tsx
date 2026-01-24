@@ -1,4 +1,5 @@
-import useTheme from "@/hooks/useTheme";
+import useTheme from "@/src/hooks/useTheme";
+import { scale } from "@/src/utils/scale";
 import { Ionicons } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
 import React from "react";
@@ -9,29 +10,27 @@ export default function TabLayout() {
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: colors.primary,
-        tabBarInactiveTintColor: colors.textMuted,
         headerShown: false,
+        tabBarActiveTintColor: colors.primary,
+        tabBarInactiveTintColor: colors.text,
         tabBarStyle: {
-          backgroundColor: colors.surface,
-          borderTopWidth: 1,
-          borderTopColor: colors.border,
-          height: 90,
-          paddingTop: 15,
-          paddingBottom: 30,
+          backgroundColor: colors.card,
+          paddingTop: scale(12),
+          paddingBottom: scale(12),
+          borderColor: colors.border,
+          height: scale(80),
         },
         tabBarLabelStyle: {
-          fontSize: 12,
-          fontWeight: "600",
+          fontSize: scale(14),
         },
       }}
     >
       <Tabs.Screen
         name="index"
         options={{
-          title: "Todos",
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="flash-outline" color={color} size={size} />
+          title: "Home",
+          tabBarIcon: ({ color }) => (
+            <Ionicons name="home" color={color} size={scale(24)} />
           ),
         }}
       />
@@ -39,8 +38,8 @@ export default function TabLayout() {
         name="settings"
         options={{
           title: "Settings",
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="settings-outline" color={color} size={size} />
+          tabBarIcon: ({ color }) => (
+            <Ionicons name="settings" color={color} size={scale(24)} />
           ),
         }}
       />

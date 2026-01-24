@@ -1,35 +1,20 @@
-import Header from "@/components/Header";
-import TodoInput from "@/components/TodoInput";
-import TodoList from "@/components/TodoList";
-import useTheme, { ColorScheme } from "@/hooks/useTheme";
-import { LinearGradient } from "expo-linear-gradient";
-import { StatusBar, StyleSheet } from "react-native";
+import useTheme from "@/src/hooks/useTheme";
+import React from "react";
+import { StatusBar, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-export default function Index() {
-  const { colors } = useTheme();
-  const styles = createStyles(colors);
+export default function Home() {
+  const { colors, barStyle, toggleTheme } = useTheme();
 
   return (
-    <LinearGradient
-      colors={colors.gradients.background}
-      style={styles.container}
-    >
-      <StatusBar barStyle={colors.statusBarStyle} />
-      <SafeAreaView style={styles.safeArea}>
-        <Header />
-        <TodoInput />
-        <TodoList />
+    <View style={{ flex: 1, backgroundColor: colors.bg }}>
+      <StatusBar barStyle={barStyle} />
+      <SafeAreaView style={{ flex: 1 }}>
+        <Text>Home</Text>
+        <TouchableOpacity onPress={toggleTheme}>
+          <Text style={{ color: colors.text }}>Toggle</Text>
+        </TouchableOpacity>
       </SafeAreaView>
-    </LinearGradient>
+    </View>
   );
 }
-
-const createStyles = (colors: ColorScheme) => {
-  return StyleSheet.create({
-    container: { flex: 1 },
-    safeArea: {
-      flex: 1,
-    },
-  });
-};
